@@ -366,4 +366,97 @@
             </li>
           </ul>
         </div>
-      </section
+      </section>
+    </div>
+
+    <div id="research-tab" class="tab-content">
+      <section id="research">
+        <h2>Research Presentations｜學術論文發表</h2>
+        <div class="card">
+          <ul class="normal-list">
+            <li>❥ 臺灣女子鏈球選手投擲動作之運動學分析 / 學術論文</li>
+            <li>❥ 2025臺灣運動生物力學學會夏季研討會 / 優秀海報論文獎</li>
+            <li>❥ 女子鏈球運動員鏈球速度與支撐時間之關聯性 / 2025臺灣運動生物力學夏季研討會 / 2025.06.21發表</li>
+            <li>❥ 我國女子鏈球運動員之運動學分析 / 2025身體活動健康永續國際研討會 / 2025.05.04</li>
+            <li>❥ 世界級女子鏈球選手投擲之運動學與表現關係 / 2022臺灣運動生物力學年會暨智慧運動科學研討會 / 2022.12.17</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="other">
+        <h2>Other Experience｜其他經歷</h2>
+        <div class="card">
+          <ul class="normal-list">
+            <li>☻ 臺灣美津濃Ｍizuno贊助選手</li>
+            <li>☻ 臺灣體育運動大學113-108學年菁英選手</li>
+            <li>☻ 臺灣體育運動大學女生宿舍自治委員會幹部</li>
+            <li>☻ ISATC國際體育事務人才培訓營-培訓學員</li>
+            <li>☻ 111-114年體育署運動科學支援競技運動計畫</li>
+            <li>☻ 111年青年職涯 brand 行銷營-培訓學員</li>
+            <li>☻ 110年大專女學生領導力培訓營-培訓學員</li>
+            <li>☻ 108級臺灣體育運動大學競技運動學系系學會幹部</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact｜聯絡我</h2>
+        <div class="card">
+          <p>✉️ Email: <a href="mailto:liangyyo20825@gmail.com" style="color: #be123c; text-decoration: none; font-weight: bold; border-bottom: 1px solid #fecdd3;">liangyyo20825@gmail.com</a></p>
+          <p>📷 Instagram: <a href="https://instagram.com/l_yuchien" target="_blank" style="color: #be123c; text-decoration: none; font-weight: bold; border-bottom: 1px solid #fecdd3;">@l_yuchien</a></p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer>
+    © YoYo Liang. All Rights Reserved.
+  </footer>
+
+  <script>
+    function updateBackground(imageName, position = 'center center') {
+      const bgElement = document.getElementById('dynamic-bg');
+      if (bgElement) {
+        // ✨ 調亮粉嫩遮罩保持 60% 的優雅亮白
+        bgElement.style.backgroundImage = `linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)), url('${imageName}')`;
+        
+        // 💻 只有寬度大於 768px (電腦版) 才會使用傳進來的置中設定
+        if (window.innerWidth > 768) {
+          bgElement.style.backgroundPosition = position;
+        }
+      }
+    }
+
+    function switchTab(e, tabId, imageName, position) {
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(content => content.classList.remove('active'));
+      
+      const buttons = document.querySelectorAll('.nav-btn');
+      buttons.forEach(button => button.classList.remove('active'));
+      
+      const targetTab = document.getElementById(tabId);
+      if (targetTab) targetTab.classList.add('active');
+      
+      if (e && e.currentTarget) {
+        e.currentTarget.classList.add('active');
+      } else if (window.event && window.event.srcElement) {
+        window.event.srcElement.classList.add('active');
+      }
+      
+      updateBackground(imageName, position);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function initBackground() {
+      updateBackground('bg-about.jpg', 'center center');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initBackground);
+    } else {
+      initBackground();
+    }
+  </script>
+</body>
+</html>
