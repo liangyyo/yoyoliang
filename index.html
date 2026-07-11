@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YoYo Liang | Personal Website</title>
+
+  <style>
+    /* 全域設定：陽光可愛粉紅風格 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #fff1f2;
+      color: #4c0519;
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+
+    /* 全螢幕動態背景照片大幫手 */
+    .bg-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1; 
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      transition: background-image 0.5s ease-in-out; 
+    }
+
+    /* 頂端固定式可愛粉紅微透光導覽列 */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px;
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      border-bottom: 2px solid #fecdd3;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: #9d174d;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 6px 14px;
+      transition: all 0.3s ease;
+      border-radius: 20px;
+    }
+
+    nav button:hover, nav button.active {
+      color: white;
+      background: #fb7185;
+      box-shadow: 0 4px 10px rgba(251, 113, 133, 0.3);
+    }
+
+    /* HERO 主視覺區塊 */
+    header {
+      height: 45vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(to bottom, rgba(255, 228, 230, 0.4), rgba(255, 241, 242, 0.1));
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    h1 {
+      font-size: 52px;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+      color: #db2777;
+      text-shadow: 2px 2px 0px white, 4px 4px 0px rgba(251, 113, 133, 0.15);
+    }
+
+    header p {
+      font-size: 19px;
+      color: #be123c;
+      font-weight: 600;
+    }
+
+    .lang {
+      margin-top: 12px;
+      font-size: 16px;
+      color: #f43f5e;
+      letter-spacing: 2px;
+      font-weight: bold;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 4px 16px;
+      border-radius: 30px;
+    }
+
+    /* 主要內容區與分頁顯示邏輯 */
+    main {
+      max-width: 900px;
+      margin: 10px auto 30px auto;
+      padding: 0 20px;
+    }
+
+    .tab-content {
+      display: none;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    h2 {
+      font-size: 26px;
+      color: #e11d48;
+      border-left: 6px solid #fb7185;
+      padding-left: 12px;
+      margin-bottom: 20px;
+      margin-top: 10px;
+    }
+
+    h3 {
+      color: #be123c;
+      margin-top: 20px;
+      margin-bottom: 12px;
+      font-size: 19px;
+      border-bottom: 2px dashed #fecdd3;
+      padding-bottom: 5px;
+    }
+
+    /* 陽光棉花糖卡片樣式 */
+    .card {
+      background: rgba(255, 255, 255, 0.82); 
+      padding: 25px;
+      border-radius: 20px;
+      margin-bottom: 25px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 24px rgba(251, 113, 133, 0.08);
+    }
+
+    .card p {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    /* 特殊經歷與勳章列表 */
+    .highlight-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin-top: 15px;
+    }
+
+    .highlight-list li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 15px;
+      color: #4c0519;
+      font-weight: 500;
+    }
+
+    .highlight-list li::before {
+      content: "🌸";
+      position: absolute;
+      left: 0;
+    }
+
+    /* 一般專業與經歷條列樣式 */
+    .normal-list {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .normal-list li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .normal-list li::before {
+      content: "✨";
+      position: absolute;
+      left: 0;
+      color: #fb7185;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: #9d174d;
+      opacity: 0.6;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="dynamic-bg" class="bg-overlay"></div>
+
+  <nav>
+    <button class="nav-btn active" onclick="switchTab('about-tab', 'bg_about.jpg')">關於我</button>
+    <button class="nav-btn" onclick="switchTab('expertise-tab', 'bg_expertise.jpg')">專業與證照</button>
+    <button class="nav-btn" onclick="switchTab('competition-tab', 'bg_competition.jpg')">賽事經歷</button>
+    <button class="nav-btn" onclick="switchTab('research-tab', 'bg_research.jpg')">學術與其他</button>
+  </nav>
+
+  <header>
+    <h1>YoYo Liang</h1>
+    <p>Enjoy your life • Love yourself</p>
+    <p class="lang">心之所向 步履不停</p>
+  </header>
+
+  <main>
+    
+    <div id="about-tab" class="tab-content active">
+      
+      <section id="about">
+        <h2>About Me｜個人介紹</h2>
+        <div class="card">
+          <p style="font-weight: 500;">
+            I am Yu Chieh,Liang, a Master’s graduate in Competitive Sports of Physical Education from National Taiwan University of Sport.
+            I specialize in athletics Hammer throw, Bobsleigh, Sports biomechanics, and strength & Conditioning.
+          </p>
+          <p class="lang" style="color: #be123c; font-weight: 500; letter-spacing: 0; margin-bottom: 0px; background: none; padding: 0;">
+            我畢業於國立臺灣體育運動大學 競技運動學系 體育學碩士。<br>
+            專長：田徑競技運動訓練、肌力體能訓練、運動科學研究、運動生物力學、幼兒體能教學。
+          </p>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>Education｜學歷</h2>
+        <div class="card">
+          <p><strong>National Taiwan University of Sport</strong></p>
+          <p>Master Degree Competitive Sports of Physical Education</p>
+          <p style="color: #be123c; font-weight: 500; margin-top: 5px;">國立臺灣體育運動大學 競技運動學系 體育學碩士</p>
+        </div>
+      </section>
+      
+      <section id="highlights">
+        <h2>Highlights｜特殊經歷</h2>
+        <div class="card">
+          <ul class="highlight-list">
+            <li>Chinese Taipei Bobsleigh National Team | 中華台北雪車國家代表隊</li>
+            <li>Chinese Taipei Track and Field National Team | 中華台北田徑國家代表隊</li>
+            <li>Member of Taiwan First Women's National Bobsleigh Team | 臺灣歷史第一組女子雪車隊</li>
+            <li>Taiwan U20 Women's Hammer Throw National Record Holder | 臺灣 U20 女子田徑鏈球國家紀錄保持人</li>
+            <li>Ranked Third All-Time in Taiwan Women's Hammer Throw PB: 60.88 m | 臺灣女子鏈球第三傑 成績60.88公尺</li>
+            <li>Competed 2026 Milan Cortina Winter Olympic Games | 2026年科爾蒂納米蘭冬季奧運會</li>
+            <li>Competed 2025 IBSF World Championships | 2025年IBSF雪車世界錦標賽</li>
+            <li>Competed 2020 Asian U20 Athletics Championships | 2020年亞洲青年田徑錦標賽</li>
+            <li>Competed 2018 Asian Qualifier for the Summer Youth Olympic Games | 2018年亞洲區夏季青年奧運資格賽</li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+
+    <div id="expertise-tab" class="tab-content">
+      <section id="expertise">
+        <h2>Expertise｜專業</h2>
+        <div class="card">
+        <ul class="normal-list">
+          <br>▪︎ Track and Field Hammer Throw｜田徑鏈球</li>
+            <br>▪︎ Bobsleigh ｜雪車</li>
+            <br>▪︎ Sports Biomechanics｜運動生物力學</li>
+            <br>▪︎ Strength & Conditioning｜肌力體能</li>
+            <br>▪︎ Physical Education｜幼兒體能</li>
+            <br>▪︎ Stand Up Paddle｜SUP立槳</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="cert">
+        <h2>Certifications｜專業證照</h2>
+        <div class="card">
+          <ul class="normal-list">
+          <br>▪︎ Teacher Education Program｜修畢教師職前教育證書</li>
+          <br>▪︎ Certificate of Full-time School Sports Coach｜教育部學校專任運動教練證</li>
+          <br>▪︎ CTAA Athletics Judge Certificate｜田徑Ｂ級裁判證</li>
+          <br>▪︎ PADI Open Water Diver｜PADI初級潛水指導員</li>
+          <br>▪︎ Stand Up Paddle (SUP) Instructor Certificate｜丙級立式划槳教練證</li>
+          <br>▪︎ C.T.B.S.A Bobsleigh Coach License｜雪車Ｃ教練證</li>
+          <br>▪︎ C.T.L.A. Luge Coach License｜雪橇Ｃ級教練證</li>
+          <br>▪︎ Fitness Trainer License｜體適能健身Ｃ級教練</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <div id="competition-tab" class="tab-content">
+      <section id="competition">
+        <h2>Competition｜比賽經歷</h2>
+        <div class="card">
+          <h3>Track & Field｜田徑項目</h3>
+          <ul class="normal-list" style="margin-bottom: 25px;">
+           <li><strong>Hammer Throw Athlete｜鏈球選手</strong>
+              <br>•  臺灣 U20 女子田徑鏈球國家紀錄保持人
+               <br>• 入選2020年第19屆亞洲青年田徑錦標賽
+               <br>• 入選2018年第3屆青年奧運亞洲區資格賽 第四名</li>
+            <li><strong>全國運動會</strong>
+              <br>• 112年全國運動會-公開女子鏈球-銅牌
+              <br>• 110年全國運動會-公開女子鏈球-鏈球銀牌
+            </li>
+            <li><strong>全國田徑錦標賽</strong>
+              <br>• 113年全國田徑錦標賽-女子鏈球-銅牌
+              <br>• 111年全國田徑錦標賽-女子鏈球-銅牌
+              <br>• 109年全國田徑錦標賽-女子鏈球-金牌
+            </li>
+            <li><strong>全國大專校院運動會</strong>
+              <br>• 114年全國大專校院運動會-銅牌
+              <br>• 113年全國大專校院運動會-銀牌
+              <br>• 112年全國大專校院運動會-銅牌
+              <br>• 111年全國大專校院運動會-銀牌
+              <br>• 110年全國大專校院運動會-銅牌（破Ｕ20紀錄）
+              <br>• 109年全國大專校院運動會-銀牌
+            </li>
+            <li><strong>全國中等學校運動會</strong>
+              <br>• 108年全國中等學校運動會-高中女子鏈球-金牌（破大會紀錄）
+              <br>• 107年全國中等學校運動會-高中女子鏈球-銅牌
+              <br>• 106年全國中等學校運動會-高中女子鏈球-銀牌
+              <br>• 105年全國中等學校運動會-國中女子鏈球-銀牌（破大會紀錄）
+            </li>
+          </ul>
+
+          <h3>❄️ Winter Sports｜冬季項目</h3>
+          <ul class="normal-list">
+            <li><strong>Bobsleigh Athlete｜中華台北女子雪車選手</strong>
+            <br>•入選2026年科爾蒂納米蘭冬季奧運會
+            <br>•入選2025年IBSF雪車世界錦標賽
+            <li><strong>IBSF World Championships | 世界錦標賽</strong>
+              <br>• IBSF 世錦賽-女子雙人車-第18席次
+            </li>
+            <li><strong>North American Cup | 北美盃</strong>
+              <br>• 2025/2026 NAC 雙人女雪車-第五名
+              <br>• 2025/2026 NAC 雙人女雪車-第八名
+              <br>• 2024/2025 NAC 雙人女雪車-第四名
+              <br>• 2024/2025 NAC 雙人女雪車-第六名
+              <br>• 2024/2025 NAC 雙人女雪車-第七名
+            </li>
+            <li><strong>Europe Cup | 歐洲盃</strong>
+              <br>• 2024/2025 EC 雙人女雪車-第八名
+            </li>
+            
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <div id="research-tab" class="tab-content">
+      <section id="research">
+        <h2>Research Presentations｜學術論文發表</h2>
+        <div class="card">
+          <ul class="normal-list">
+          <br>❥ 臺灣女子鏈球選手投擲動作之運動學分析 / 學術論文
+          <br>❥ 2025臺灣運動生物力學學會夏季研討會 / 優秀海報論文獎
+          <br>❥ 女子鏈球運動員鏈球速度與支撐時間之關聯性 / 2025臺灣運動生物力學夏季研討會 / 2025.06.21發表
+          <br>❥ 我國女子鏈球運動員之運動學分析 / 2025身體活動健康永續國際研討會 / 2025.05.04
+          <br>❥ 世界級女子鏈球選手投擲之運動學與表現關係 / 2022臺灣運動生物力學年會暨智慧運動科學研討會 / 2022.12.17
+          </ul>
+        </div>
+      </section>
+
+      <section id="other">
+        <h2>Other Experience｜其他經歷</h2>
+        <div class="card">
+          <ul class="normal-list">
+          <br>☻臺灣美津濃Ｍizuno贊助選手</li>
+          <br>☻臺灣體育運動大學113-108學年菁英選手</li>
+          <br>☻臺灣體育運動大學女生宿舍自治委員會幹部</li>
+          <br>☻ISATC國際體育事務人才培訓營-培訓學員</li>
+          <br>☻111-114年體育署運動科學支援競技運動計畫</li>
+          <br>☻111年青年職涯 brand 行銷營-培訓學員</li>
+          <br>☻110年大專女學生領導力培訓營-培訓學員</li>
+          <br>☻108級臺灣體育運動大學競技運動學系系學會幹部</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact｜聯絡我</h2>
+        <div class="card">
+          <p>✉️ Email: <a href="mailto:liangyyo20825@gmail.com" style="color: #e11d48; text-decoration: none; font-weight: bold;">liangyyo20825@gmail.com</a></p>
+          <p>📷 Instagram: <a href="https://instagram.com/l_yuchien" target="_blank" style="color: #e11d48; text-decoration: none; font-weight: bold;">@l_yuchien</a></p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer>
+    © YoYo Liang. All Rights Reserved.
+  </footer>
+
+  <script>
+    function updateBackground(imageName) {
+      const bgElement = document.getElementById('dynamic-bg');
+      bgElement.style.backgroundImage = `linear-gradient(rgba(255, 241, 242, 0.85), rgba(255, 228, 230, 0.85)), url('${imageName}')`;
+    }
+
+    function switchTab(tabId, imageName) {
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(content => content.classList.remove('active'));
+      
+      const buttons = document.querySelectorAll('.nav-btn');
+      buttons.forEach(button => button.classList.remove('active'));
+      
+      document.getElementById(tabId).classList.add('active');
+      event.currentTarget.classList.add('active');
+      
+      updateBackground(imageName);
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.onload = function() {
+      updateBackground('bg_about.jpg');
+    };
+  </script>
+
+</body>
+</html>
